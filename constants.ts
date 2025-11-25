@@ -1,0 +1,140 @@
+
+import type { Question } from './types';
+import { QuestionType } from './types';
+
+export const QUESTIONS: Question[] = [
+    {
+        id: 'companyName',
+        type: QuestionType.TEXT,
+        text: 'まずはじめに、貴社名をお伺いしてもよろしいでしょうか？',
+    },
+    {
+        id: 'userName',
+        type: QuestionType.TEXT,
+        text: 'ありがとうございます。次にお名前を教えていただけますか？',
+    },
+    {
+        id: 'genAiUsage',
+        type: QuestionType.SINGLE_CHOICE,
+        text: '貴社では、生成AI（LLM）を業務で利用していますか？',
+        options: [
+            '全社的に利用している',
+            '一部の部署・社員が利用している',
+            '個人的に試している社員がいる',
+            '利用していない（利用禁止含む）',
+        ],
+    },
+    {
+        id: 'llmServices',
+        type: QuestionType.MULTIPLE_CHOICE,
+        text: 'もし利用している場合、どのLLMサービスをご利用ですか？（複数回答可）',
+        subText: '利用していない場合は、「利用なし」を選択してください。',
+        options: [
+            'ChatGPT (OpenAI)',
+            'Claude (Anthropic)',
+            'Gemini (Google)',
+            'Copilot (Microsoft)',
+            'その他',
+            '利用なし',
+        ],
+    },
+    {
+        id: 'llmGuidelines',
+        type: QuestionType.SINGLE_CHOICE,
+        text: 'LLM利用に関する社内ルールやガイドラインはありますか？',
+        options: [
+          '明確なガイドラインがあり全社に周知',
+          '簡易的なルールがある',
+          '特にルールはないが常識の範囲で利用',
+          'ルールがなく野放し状態',
+          '利用を禁止している',
+        ],
+    },
+    {
+        id: 'automationTools',
+        type: QuestionType.SINGLE_CHOICE,
+        text: '業務を自動化するAIエージェントやRPAツールを導入していますか？',
+        options: [
+            '複数の業務で活用している',
+            '一部の業務で試験導入中',
+            '検討中だが未導入',
+            '導入していない',
+        ],
+    },
+     {
+        id: 'aiChallenges',
+        type: QuestionType.MULTIPLE_CHOICE,
+        text: 'AI活用において、現在感じている課題は何ですか？（複数回答可）',
+        options: [
+            'どの業務にAIを適用すべきかわからない',
+            '社員のITリテラシーが不足している',
+            'セキュリティやコンプライアンスが不安',
+            '費用対効果が見えない',
+            '導入後の運用・保守が不安',
+            '経営層の理解が得られない',
+            '現場の抵抗がある',
+            '適切なベンダー・パートナーが見つからない',
+            '特に課題は感じていない',
+        ],
+    },
+    {
+        id: 'aiExpectations',
+        type: QuestionType.MULTIPLE_CHOICE,
+        text: '【イメージ】生成AIやDXに対して「期待していること」は何ですか？（複数回答可）',
+        options: [
+            'データ活用やAIで新サービス・価値創出',
+            '業務コスト・人件費削減で収益性向上',
+            'データ分析・予測により精度の高い経営判断',
+            '定型業務を自動化し、創造的な仕事に集中したい',
+            '人手不足を補ってくれることを期待している',
+            '競合他社に遅れを取らないために必須',
+        ],
+    },
+    {
+        id: 'aiAnxieties',
+        type: QuestionType.MULTIPLE_CHOICE,
+        text: '【イメージ】逆に「不安に感じていること」は何ですか？（複数回答可）',
+        options: [
+            '初期投資や運用コストが高い',
+            '専門知識がなく導入・活用が難しい',
+            '機密情報や顧客データの漏洩リスク',
+            '社員が使いこなせない・定着しない',
+            'AIに仕事を奪われ雇用が脅かされる',
+            '期待したほどの効果が出ないのではないか',
+        ],
+    },
+    {
+        id: 'maturityDiagnosis',
+        type: QuestionType.MATRIX_SINGLE_CHOICE,
+        text: '次に、貴社の変革への準備状況（フィジビリティ評価）についてお伺いします。',
+        subText: '各項目について、最も近いものを選択してください。',
+        matrixItems: [
+            { id: 'commitment', text: '1. 経営層のAI/DXコミットメント', options: ['関心なし・未検討', '関心はあるが具体的な動きなし', '方針を策定中', '明確な戦略があり推進中'] },
+            { id: 'digitization', text: '2. 業務のデジタル化レベル', options: ['紙・手作業が中心', 'Excel等で部分的に管理', 'クラウドツールを導入済み', '全業務がデジタル化'] },
+            { id: 'dataUtilization', text: '3. データの蓄積・活用状況', options: ['データが散在・未整理', '蓄積はあるが活用できず', '一部データを分析・活用', 'データドリブン経営を実践'] },
+            { id: 'toolExperience', text: '4. AI/ITツール導入実績', options: ['導入経験なし', '導入したが定着せず', '一部部署で活用中', '全社で複数ツールを活用'] },
+            { id: 'itLiteracy', text: '5. 社員のITリテラシー', options: ['ITに不慣れな社員が多い', '基本的なツールは使えるが自動化は苦手', '一部社員は高度な活用ができる', '社内に推進リーダー人材がいる'] },
+            { id: 'organizationalCulture', text: '6. 変革への組織文化', options: ['変化に対して保守的', '一部で挑戦的な動きはあるが限定的', '部署単位での改善や挑戦は進んでいる', '全社的に新しい取り組みを歓迎する'] },
+            { id: 'investmentStance', text: '7. 投資判断の考え方', options: ['短期的な費用対効果を重視', '中期的な効果を見て判断', '将来の競争力確保を重視', '長期的視点で積極的に投資'] },
+        ],
+    },
+    {
+        id: 'wastefulTasks',
+        type: QuestionType.TEXT,
+        text: 'ありがとうございます。もう少し具体的な業務についてお伺いします。',
+        subText: '日々の業務の中で「これは無駄だ」「もっと価値のある仕事に時間を使いたい」と感じる業務があれば、教えてください。',
+        allowUnsure: true,
+    },
+    {
+        id: 'creativeWork',
+        type: QuestionType.TEXT,
+        text: 'もし、魔法のように「優秀で疲れ知らずなアシスタント」が各部署に配属されたとしたら、社員の方々にはどのような「創造的な仕事」に挑戦してほしいですか？',
+        allowUnsure: true,
+    },
+     {
+        id: 'futureVision',
+        type: QuestionType.TEXT,
+        text: '最後の質問です。貴社の業界において、5年後、AIはどのように活用されていると思いますか？また、その中で貴社はどのようなポジションを築いていたいですか？',
+        allowUnsure: true,
+    },
+];
